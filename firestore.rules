@@ -1,0 +1,16 @@
+rules_version = '2';
+// Só as contas da Secretaria listadas abaixo podem ler e gravar dados.
+// Troque os e-mails de exemplo pelos e-mails reais (em letras minúsculas).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function equipe() {
+      return request.auth != null && request.auth.token.email in [
+        'secretaria@exemplo.com.br',
+        'outra.pessoa@exemplo.com.br'
+      ];
+    }
+    match /{document=**} {
+      allow read, write: if equipe();
+    }
+  }
+}
